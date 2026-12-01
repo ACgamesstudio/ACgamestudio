@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#79e1e3">
+  <meta name="description" content="AC Studio — independent game studio. Legend of Ario, coming soon.">
+  <title>AC Studio — Legend of Ario</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" aria-label="Site navigation">
+    <a class="profile-link" href="#about" aria-label="Meet the team"><span class="person-icon" aria-hidden="true"></span></a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="menu-panel" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#game">Our game</a><a href="#about">About us</a><a href="mailto:artcode.games.studio@gmail.com">Contact</a><button type="button" class="music-toggle" aria-pressed="true" aria-label="Disable background music sound">♫ Sound: On</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="AC Studio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <img class="hero-logo reveal" src="assets/images/logo.png" alt="AC Studio logo">
+      <a class="scroll-cue" href="#game"><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span></a>
+    </section>
+
+    <section class="game-section" id="game">
+      <div class="section-heading reveal"><a class="pill-heading" href="#game">Our game</a><h2>The truth of dreams</h2></div>
+      <div class="game-content">
+        <a class="game-card reveal" href="#game" aria-label="Legend of Ario — coming soon"><img src="assets/images/cover.png" alt="Legend of Ario — Coming soon"></a>
+        <img class="game-character reveal" src="assets/images/cheer.png" alt="Ario character">
+      </div>
+      <div class="wave-clip" aria-hidden="true"><img class="wave-art" src="assets/images/mog.png" alt=""></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-heading reveal"><a class="pill-heading light" href="#about">About us</a><h2>A two-person team but strong</h2></div>
+      <div class="team-grid">
+        <article class="team-member developer reveal">
+          <div class="portrait-wrap"><img src="assets/images/profile1.png" alt="Shayan, developer"></div>
+          <h3>Developer</h3>
+          <div class="bio">
+            <p>Hello! My name is Shayan, and I am a developer.</p>
+            <p>I currently use GDScript for coding and for future projects, I plan to use JavaScript or Python whenever possible.</p>
+            <p>I have strong experience with the Godot Engine, developing gameplay systems, building interactive environments, managing scenes and nodes, implementing physics and collision systems, and creating custom game mechanics using GDScript. I am also familiar with the engine's animation system, UI development, resource management, debugging, and performance optimization.</p>
+            <p>My skills in music production, 3D modeling, 2D texture design, and animation enabled me to launch my own indie studio, gain valuable experience, and release my very first game.</p>
+            <p>I have about 3 to 4 years of experience in the field.</p>
+            <p>My friend Amir-Ali and I are thrilled to share this adventure with you.</p>
+            <p>I hope you enjoy our game.</p>
+          </div>
+        </article>
+        <article class="team-member artist reveal">
+          <div class="portrait-wrap"><img src="assets/images/profile2.png" alt="Amir-Ali, graphic artist"></div>
+          <h3>Graphic artist</h3>
+          <div class="bio">
+            <p>I’m an All-Dimensional Designer &amp; 3D Artist focused on turning ideas into compelling visual experiences across 2D, 3D, motion, UI/UX, and interactive media.</p>
+            <p>My experience covers a wide range of creative fields — from 3D modeling, animation, cinematics, and game design to graphic design, UI/UX design, branding, and visual communication.</p>
+            <p>I work with tools such as Blender, After Effects, Illustrator, Adobe XD, and Godot, using each one to bring a different part of an idea to life.</p>
+            <p>My design work includes logo design, catalogs, vector illustrations, character design, advertising banners, promotional animations, motion graphics, and UI/UX experiences.</p>
+            <p>A major focus of my work is creating advertising and promotional content for companies — developing visuals that are not only attractive, but also communicate a brand’s message clearly and effectively.</p>
+            <p>I’ve also had the opportunity to work on projects with multiple global companies and international clients, gaining experience across different styles, industries, and creative challenges.</p>
+            <p>What I enjoy most is taking an idea from its simplest form and transforming it into a complete visual experience — whether that means a single logo, a 2D campaign, a 3D environment, a cinematic, or an entire advertising concept.</p>
+            <p>I’m constantly learning, experimenting, and pushing my skills further.</p>
+            <p class="skills">2D. 3D. Motion. UI/UX. Branding. Advertising.</p>
+            <p class="closing">Different dimensions. One creative mind.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+<footer class="footer"><p>© 2026 AC studio. All Rights Reserved.</p><p>All artwork, designs and content are protected by their respective rights holders.</p></footer>
+  <a class="email-float" href="https://mail.google.com/mail/?view=cm&fs=1&to=artcode.games.studio%40gmail.com&su=Hello%20AC%20Studio" target="_blank" rel="noopener noreferrer" aria-label="Contact AC Studio through Gmail"><span class="mail-icon" aria-hidden="true"></span><span class="email-label">Contact us</span></a>
+  <audio id="site-music" src="assets/audio/background-music.mp3" loop playsinline preload="auto" muted></audio>
+  <script src="js/main.js"></script>
+  <script>
+    // --- AC Studio: auto-enable background music ASAP + sync with main.js toggle ---
+    (function () {
+      var music = document.getElementById('site-music');
+      var toggle = document.querySelector('.music-toggle');
+      if (!music || !toggle) return;
+
+      var unlocked = false;
+
+      function startMusic() {
+        if (unlocked) return;
+        unlocked = true;
+        music.muted = false;
+        music.volume = 1;
+        var p = music.play();
+        if (p && p.catch) {
+          p.catch(function () { unlocked = false; });
+        }
+        // main.js will handle the button UI, but sync it here too in case
+        if (!music.paused) {
+          toggle.setAttribute('aria-pressed', 'true');
+          toggle.setAttribute('aria-label', 'Disable background music sound');
+          toggle.textContent = '♫ Sound: On';
+        }
+      }
+
+      // Try immediately
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        startMusic();
+      } else {
+        document.addEventListener('DOMContentLoaded', startMusic);
+      }
+      window.addEventListener('load', startMusic);
+
+      // Fallback: first real gesture unlocks audio — IGNORE the sound toggle
+      // (main.js owns that button; we must not add a competing listener)
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, function handler(e) {
+          if (e.target && e.target.closest && e.target.closest('.music-toggle')) return;
+          startMusic();
+          window.removeEventListener(evt, handler);
+        }, { passive: true });
+      });
+      window.addEventListener('click', function handler(e) {
+        if (e.target && e.target.closest && e.target.closest('.music-toggle')) return;
+        startMusic();
+        window.removeEventListener('click', handler);
+      });
+
+      // DO NOT add our own click listener to .music-toggle.
+      // main.js already handles it. We only keep the UI in sync when it changes:
+      music.addEventListener('play', function () {
+        toggle.setAttribute('aria-pressed', 'true');
+        toggle.setAttribute('aria-label', 'Disable background music sound');
+        toggle.textContent = '♫ Sound: On';
+      });
+      music.addEventListener('pause', function () {
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.setAttribute('aria-label', 'Enable background music sound');
+        toggle.textContent = '♫ Sound: Off — unmute';
+      });
+    })();
+  </script>
+</body>
+</html>
