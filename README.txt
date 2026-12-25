@@ -13,3 +13,8 @@ Interaction notes:
 - Hero background has mouse parallax.
 - Scroll reveal, hover states, wave motion, and fixed email button are included.
 - Responsive layout and reduced-motion preference supported.
+
+Game download button:
+- Put the game file (e.g. Legend-of-Ario.zip) in the downloads/ folder. The button under the game banner finds it automatically.
+- If the file is bigger than 100 MB, publish it as a GitHub Release asset instead; the button uses the latest release when downloads/ is empty.
+- Custom domain? Set REPO = 'github-user/repo-name' at the top of js/download.js.

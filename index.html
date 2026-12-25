@@ -28,7 +28,14 @@
     <section class="game-section" id="game">
       <div class="section-heading reveal"><a class="pill-heading" href="#game">Our game</a><h2>Here all of your dreams become reality</h2></div>
       <div class="game-content">
-        <a class="game-card reveal" href="#game" aria-label="Legend of Ario — coming soon"><img src="assets/images/cover.png" alt="Legend of Ario — Coming soon"></a>
+        <div class="game-main">
+          <a class="game-card reveal" href="#game" aria-label="Legend of Ario — coming soon"><img src="assets/images/cover.png" alt="Legend of Ario — Coming soon"></a>
+          <a class="download-btn reveal" id="download-game" href="#game" role="button" aria-label="Download Legend of Ario">
+            <svg class="download-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span class="download-text">Download Legend of Ario</span>
+          </a>
+          <p class="download-note" id="download-note" role="status" aria-live="polite" hidden></p>
+        </div>
         <img class="game-character reveal" src="assets/images/cheer.png" alt="Ario character">
       </div>
       <div class="wave-clip" aria-hidden="true"><img class="wave-art" src="assets/images/mog.png" alt=""></div>
@@ -74,6 +81,7 @@
   <a class="email-float" href="https://mail.google.com/mail/?view=cm&fs=1&to=artcode.games.studio%40gmail.com&su=Hello%20AC%20Studio" target="_blank" rel="noopener noreferrer" aria-label="Contact AC Studio through Gmail"><span class="mail-icon" aria-hidden="true"></span><span class="email-label">Contact us</span></a>
   <audio id="site-music" src="assets/audio/background-music.mp3" loop playsinline preload="auto" muted></audio>
   <script src="js/main.js"></script>
+  <script src="js/download.js"></script>
   <script>
     // --- AC Studio: auto-enable background music ASAP + sync with main.js toggle ---
     (function () {
