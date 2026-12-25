@@ -7,6 +7,24 @@
   <meta name="description" content="AC Studio — independent game studio. Legend of Ario, coming soon.">
   <title>AC Studio — Legend of Ario</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+/* === Download button (under the game banner) === */
+.game-main{width:min(53%,700px);position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.game-main .game-card{width:100%}
+.download-btn{margin-top:26px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 38px;border-radius:32px;background:linear-gradient(180deg,#79e1e3,#53d4d8);color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:clamp(13px,1.15vw,16px);font-weight:800;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 3px #0003;box-shadow:0 6px 16px #2bb5ba55;cursor:pointer;position:relative;z-index:2;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.download-btn:hover,.download-btn:focus-visible{transform:translateY(-4px) scale(1.03);background:linear-gradient(180deg,#53d4d8,#2fbfc4);box-shadow:0 12px 26px #2bb5ba77}
+.download-btn:active{transform:translateY(-1px) scale(1.01)}
+.download-btn:focus-visible{outline:3px solid #138f93;outline-offset:4px}
+.download-icon{flex:none;transition:transform .25s}
+.download-btn:hover .download-icon{animation:downloadBob .7s ease-in-out infinite}
+.download-btn.is-unavailable{filter:saturate(.7)}
+.download-note{margin:12px 0 0;padding:8px 16px;border-radius:14px;background:#fff;color:#239fa3;font-size:12px;font-weight:600;letter-spacing:.5px;box-shadow:0 4px 12px #0002;text-align:center;position:relative;z-index:2}
+@keyframes downloadBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(max-width:850px){.game-main{width:65%}}
+@media(max-width:600px){.game-main{width:76%}.download-btn{margin-top:16px;min-height:46px;padding:0 20px;gap:9px;font-size:11px;letter-spacing:1.2px;text-align:center}.download-icon{width:17px;height:17px}.game-section{min-height:420px!important}}
+.game-section{padding-bottom:34px}
+@media(max-width:600px){.download-btn{width:100%;padding:0 10px;font-size:10.5px;letter-spacing:.9px;white-space:nowrap}.game-section{padding-bottom:30px!important}}
+  </style>
 </head>
 <body>
   <header class="topbar" aria-label="Site navigation">
