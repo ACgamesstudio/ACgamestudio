@@ -8,22 +8,18 @@
   <title>AC Studio — Legend of Ario</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-/* === Download button (under the game banner) === */
-.game-main{width:min(53%,700px);position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+/* === Download button (beside the game cover, links to download.html) === */
+.game-main{width:min(53%,700px);position:relative;z-index:2;display:flex;flex-direction:column}
 .game-main .game-card{width:100%}
-.download-btn{margin-top:26px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 38px;border-radius:32px;background:linear-gradient(180deg,#79e1e3,#53d4d8);color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:clamp(13px,1.15vw,16px);font-weight:800;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 3px #0003;box-shadow:0 6px 16px #2bb5ba55;cursor:pointer;position:relative;z-index:2;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.download-btn{position:absolute;left:calc(100% + clamp(18px,2.4vw,38px));bottom:clamp(8px,1.2vw,18px);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 clamp(18px,2.4vw,36px);border-radius:32px;background:linear-gradient(180deg,#79e1e3,#53d4d8);color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:clamp(12px,1.1vw,16px);font-weight:800;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 3px #0003;box-shadow:0 6px 16px #2bb5ba55;white-space:nowrap;cursor:pointer;z-index:5;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
 .download-btn:hover,.download-btn:focus-visible{transform:translateY(-4px) scale(1.03);background:linear-gradient(180deg,#53d4d8,#2fbfc4);box-shadow:0 12px 26px #2bb5ba77}
 .download-btn:active{transform:translateY(-1px) scale(1.01)}
 .download-btn:focus-visible{outline:3px solid #138f93;outline-offset:4px}
 .download-icon{flex:none;transition:transform .25s}
 .download-btn:hover .download-icon{animation:downloadBob .7s ease-in-out infinite}
-.download-btn.is-unavailable{filter:saturate(.7)}
-.download-note{margin:12px 0 0;padding:8px 16px;border-radius:14px;background:#fff;color:#239fa3;font-size:12px;font-weight:600;letter-spacing:.5px;box-shadow:0 4px 12px #0002;text-align:center;position:relative;z-index:2}
 @keyframes downloadBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-@media(max-width:850px){.game-main{width:65%}}
-@media(max-width:600px){.game-main{width:76%}.download-btn{margin-top:16px;min-height:46px;padding:0 20px;gap:9px;font-size:11px;letter-spacing:1.2px;text-align:center}.download-icon{width:17px;height:17px}.game-section{min-height:420px!important}}
-.game-section{padding-bottom:34px}
-@media(max-width:600px){.download-btn{width:100%;padding:0 10px;font-size:10.5px;letter-spacing:.9px;white-space:nowrap}.game-section{padding-bottom:30px!important}}
+@media(max-width:1100px){.download-btn{min-height:50px;gap:8px}}
+@media(max-width:850px){.download-btn{left:auto;right:12px;bottom:12px;min-height:44px;padding:0 18px;font-size:11px;letter-spacing:1.4px}.download-icon{width:17px;height:17px}}
   </style>
 </head>
 <body>
@@ -48,11 +44,10 @@
       <div class="game-content">
         <div class="game-main">
           <a class="game-card reveal" href="#game" aria-label="Legend of Ario — coming soon"><img src="assets/images/cover.png" alt="Legend of Ario — Coming soon"></a>
-          <a class="download-btn reveal" id="download-game" href="https://github.com/ACgamesstudio/ACgamestudio/releases/download/v1.0/LEGEND.OF.ARIO.zip" role="button" aria-label="Download Legend of Ario">
+          <a class="download-btn reveal" id="download-game" href="download.html" aria-label="Go to the Legend of Ario download page">
             <svg class="download-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
-            <span class="download-text">Download Legend of Ario</span>
+            <span class="download-text">Download</span>
           </a>
-          <p class="download-note" id="download-note" role="status" aria-live="polite" hidden></p>
         </div>
         <img class="game-character reveal" src="assets/images/cheer.png" alt="Ario character">
       </div>
@@ -99,7 +94,6 @@
   <a class="email-float" href="https://mail.google.com/mail/?view=cm&fs=1&to=artcode.games.studio%40gmail.com&su=Hello%20AC%20Studio" target="_blank" rel="noopener noreferrer" aria-label="Contact AC Studio through Gmail"><span class="mail-icon" aria-hidden="true"></span><span class="email-label">Contact us</span></a>
   <audio id="site-music" src="assets/audio/background-music.mp3" loop playsinline preload="auto" muted></audio>
   <script src="js/main.js"></script>
-  <script src="js/download.js"></script>
   <script>
     // --- AC Studio: auto-enable background music ASAP + sync with main.js toggle ---
     (function () {
